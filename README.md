@@ -1,0 +1,1 @@
+Flask is smt new for me . I have spend time to learn how it works . To learn what each line doing . I think in the futere i am going to add Flask in each my project (for site project) , due to with this tool its comfortable to change smt in the site . Also now i have expirience with Vert-l Env-t
