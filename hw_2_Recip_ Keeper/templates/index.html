@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Recipe Keeper</title>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>My Recipe Keeper 🍳</h1>
+            <p>Total Recipes: {{ count }}</p>
+        </header>
+
+        <form action="/" method="GET" class="search-form">
+            <input type="text" name="search" placeholder="Search by name...">
+            <button type="submit">Search</button>
+        </form>
+
+        <section class="form-section">
+            <h3>Add New Recipe</h3>
+            <form action="/add" method="POST">
+                <input type="text" name="name" placeholder="Recipe Name" required>
+                <textarea name="ingredients" placeholder="Ingredients" required></textarea>
+                <textarea name="instructions" placeholder="Instructions" required></textarea>
+                <button type="submit">Save Recipe</button>
+            </form>
+        </section>
+
+        <div class="recipe-grid">
+            {% for recipe in recipes %}
+            <div class="recipe-card">
+                <h2>{{ recipe.name }}</h2>
+                <p><strong>Ingredients:</strong> {{ recipe.ingredients }}</p>
+                <p><strong>Instructions:</strong> {{ recipe.instructions }}</p>
+                <a href="/delete/{{ recipe.id }}" class="delete-btn">Delete</a>
+            </div>
+            {% else %}
+            <p>No recipes found. Start adding some!</p>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Home</title>
+</head>
+<body>
+    <nav>
+        <a href="/">Home</a> | <a href="/about">About</a> | <a href="/hobbies">Hobbies</a>
+    </nav>
+    <div class="container hero">
+        <h1>Welcome to My Website!</h1>
+        <p>Hello, I am <strong>{{ name }}</strong>.</p>
+        <p>This is my first Flask application built for Session 9 Homework.</p>
+        <p>Current Status: <span class = "status-box">{{ status}} </span></p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>About Me</title>
+</head>
+<body>
+    <nav>
+        <a href="/">Home</a> | <a href="/about">About</a> | <a href="/hobbies">Hobbies</a>
+    </nav>
+    <div class="container">
+        <h1>About Me</h1>
+        <p><strong>Goal:</strong> {{ info.goal }}</p>
+        <p><strong>Location:</strong> {{ info.location }}</p>
+        <hr>
+        <p>{{ info.bio }}</p>
+    </div>
+</body>
+</html>
